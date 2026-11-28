@@ -18,6 +18,8 @@ There are now 4 endings to the game, more may come later. Although the goal is t
 ## Notes
 This was made in Python, as one of my first projects. This introduced me to a coordinate system that I could use to move the player around in, which is much cleaner than my original idea, which was to have each action take you to a different part of the storyline, not necessarily geography-based. It was more like a Pick-The-Plot book, and that didn't look as clean at all.
 
+There's a reference to Little Samson, which is a grocery store in the game and an 8-bit game in real life.
+
 As for AI usage, there isn't any in this game! This is 100% coded by me!
 
 I made this because I wanted to try a true text adventure game where you are working towards a goal. My first project for Terra was also a terminal game, but more of a minigame-based one, and I didn't have an end goal of any sort.
