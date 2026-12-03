@@ -6,7 +6,7 @@ stay = 0
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
-def scroll(text, delay=0.02):
+def scroll(text, delay=0.01):
     print(end="", flush=True)
     for char in text:
         print(char, end="", flush=True)
@@ -58,11 +58,14 @@ while 1:
         scroll("Current position: Road")
         scroll("East: Road")
         scroll("West: Estate")
+        n, e, s, w = False, True, False, True
         question()
     if room == [0, 0]:
         if intro == 0:
             scroll("You are in the middle of a London street. A cafe is north, a grocery store (Little Samson) is south, and to your west and east is the road.")
         elif intro == 1:
+            scroll("Thanks for playing! To move around, press 'n', 'e', 's', or 'w' to move north, south, east, or west, when prompted.")
+            print()
             scroll(f"\033[33m'Who are you?'\033[0m")
             time.sleep(1)
             scroll("You've woken up in a street. You don't know who you are, only that your head hurts slightly.")
@@ -140,6 +143,7 @@ while 1:
             break
         scroll("Current position: Little Samson")
         scroll("North: Road")
+        n, e, s, w, = True, False, False, False
         question()
     if room == [1, 0]:
         scroll("You are on a road. To the north is an apartment, to the south is a theatre, to the east is a country inn, and to the west is a road.")
