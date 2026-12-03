@@ -2,8 +2,8 @@ name: Build Windows Executable
 
 on:
   push:
-    tags:
-      - 'v*' # Runs whenever you publish a release tag starting with 'v' (e.g., v1.0.0)
+    branches:
+      - main # Runs every time you push code to main
 
 permissions:
   contents: write
@@ -30,7 +30,10 @@ jobs:
       - name: Build .exe with PyInstaller
         run: pyinstaller --onefile main.py
 
-      - name: Upload .exe to Release
+      - name: Upload .exe to Rolling Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: latest
+          name: Latest Build
+          body: Automatically updated with the latest code from main.
           files: dist/main.exe
